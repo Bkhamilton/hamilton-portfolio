@@ -1,0 +1,243 @@
+.sky, .sky > div {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.sky > div { opacity: 0; }
+.sky > [data-visible="true"] { opacity: 1; }
+:global(html[data-motion="on"]) .sky > div { transition: opacity 750ms ease; }
+
+/* Earth limb and the thin blue line of its atmosphere. */
+.earth {
+    background: radial-gradient(ellipse 92% 86% at 70% 176%,
+        #01051a 81%, #092f60 95%, #2078ba 99%, #a5efff 99.5%, #3fafff77 100%,
+        #208bf335 103%, transparent 119%);
+}
+.mars {
+    background: radial-gradient(ellipse at 0% 30%, #ad492749, transparent 50%),
+                radial-gradient(ellipse at 105% 85%, #ce754338, transparent 48%);
+}
+.mars::before {
+    content: "";
+    position: absolute;
+    left: -15vmin;
+    top: 12%;
+    width: 33vmin;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 84% 13%, transparent, #13092088 47%, #06071b 71%),
+                url("/space/mars.webp") center / cover;
+    box-shadow: 8px -5px 44px #ff92473b;
+    opacity: .78;
+}
+.belt {
+    background: linear-gradient(25deg, transparent 25%, #998fc720 47%, transparent 69%);
+}
+.belt i {
+    position: absolute;
+    display: block;
+    aspect-ratio: 1;
+    background: url("/space/asteroid.webp") no-repeat center / contain;
+}
+.belt::before, .belt::after {
+    content: "";
+    position: absolute;
+    width: clamp(70px, 9vw, 160px);
+    aspect-ratio: 1;
+    background: url("/space/asteroid.webp") center / contain no-repeat;
+    opacity: .7;
+}
+.belt::before { left: -2%; top: 14%; transform: rotate(45deg); }
+.belt::after { right: -2%; bottom: 22%; transform: rotate(-75deg) scale(.8); }
+.jupiter {
+    background: radial-gradient(ellipse at 95% 52%, #cb85403d, transparent 56%);
+}
+.jupiter::before {
+    content: "";
+    position: absolute;
+    top: 17%;
+    right: -32vmin;
+    width: 70vmin;
+    aspect-ratio: 1.088;
+    background: url("/space/jupiter.webp") no-repeat center / contain;
+    mask-image: radial-gradient(ellipse 41% 47% at 41.5% 54%, black 88%, transparent 100%);
+    opacity: .65;
+}
+.aurora {
+    background: radial-gradient(ellipse 85% 56% at 5% -10%, #14748711 66%, #42efc328 75%, transparent 95%),
+                radial-gradient(ellipse 110% 73% at 9% -15%, transparent 65%, #39dece25 72%, transparent 91%),
+                radial-gradient(ellipse at right bottom, #007e914d, transparent 50%);
+}
+.nebula {
+    background: radial-gradient(ellipse 47% 30% at 6% 15%, #b94c9560, transparent),
+                radial-gradient(ellipse 50% 50% at 18% 48%, #53228f69, transparent),
+                radial-gradient(ellipse 42% 47% at 96% 82%, #5b3bec63, transparent),
+                linear-gradient(30deg, transparent 32%, #c781f41a 47%, transparent 59%);
+}
+.nebula::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#fff9 .7px, transparent 1px),
+                      radial-gradient(#fdd6ffab .6px, transparent 1px),
+                      radial-gradient(#d3eeff96 .8px, transparent 1px);
+    background-size: 43px 79px, 59px 31px, 71px 53px;
+    mask-image: linear-gradient(30deg, transparent 10%, black 48%, transparent 87%);
+}
+.sunrise {
+    background: radial-gradient(ellipse 105% 57% at 50% 136%, #03071a 96%, #462942 99%,
+                            #ffd1ae 99.6%, #ff795675 100%, transparent 115%),
+                radial-gradient(ellipse 23% 17% at 50% 79%, #fffdea 0%, #ffba7bba 9%, #fe784548 43%, transparent 98%),
+                linear-gradient(transparent 32%, #340e3855 64%, #ff867546 81%, transparent);
+}
+
+/* Small screens use a single disclosure rather than seven fixed targets. */
+.route {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    font-size: .875rem;
+}
+.trigger, .links {
+    border: 1px solid #9cdaff52;
+    background: #081229f7;
+    border-radius: 1.2rem;
+    box-shadow: 0 8px 32px #02041866;
+}
+.trigger {
+    display: flex;
+    gap: .65rem;
+    padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom));
+    align-items: center;
+    min-height: 44px;
+    border-radius: 0;
+    border-width: 1px 0 0;
+    color: #e1f6ff;
+}
+.trigger svg { width: 16px; height: 24px; transform: rotate(-135deg); }
+.trigger span { margin-left: auto; color: #93edff; }
+.trigger::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, #6499ff, #8cf6ff);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+}
+@media (max-width: 1023px), (max-height: 529px) {
+    :global(html):has(.route) { scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+    .route { width: 100%; }
+    .trigger { width: 100%; }
+}
+.links {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + .6rem);
+    right: 12px;
+    padding: .5rem;
+    width: min(15rem, 92vw);
+    max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom));
+    overflow-y: auto;
+}
+.links[data-open="true"] { display: block; }
+.links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: .75rem;
+}
+.links a:focus-visible { outline-offset: -2px; }
+.links a[aria-current] { color: #99ecff; background: #7eeaff15; }
+.track { display: none; }
+.world {
+    position: relative;
+    width: 17px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 25% 23%, #fff9, transparent 36%, #03051bb8 85%),
+                var(--surface);
+    box-shadow: 0 0 0 1px #c7e7ff4d;
+}
+.world[data-world="earth"] { --surface: linear-gradient(40deg,#3984ea 40%,#66dcc1 45% 62%,#467ce7 68%); }
+.world[data-world="mars"] { --surface: #f18162; }
+.world[data-world="belt"] { --surface: #acc4d8; width: 13px; margin-inline: 2px; }
+.world[data-world="jupiter"] { --surface: repeating-linear-gradient(-16deg,#e7976e 0 3px,#ffe3bc 3px 5px); }
+.world[data-world="aurora"] { --surface: #44e5c8; }
+.world[data-world="nebula"] { --surface: #c77ff9; }
+.world[data-world="sunrise"] { --surface: #ffca64; }
+.world[data-world="nebula"]::after {
+    content: "";
+    position: absolute;
+    inset: 30% -38%;
+    border: 1px solid #e9ccff;
+    border-radius: 50%;
+    transform: rotate(-28deg);
+}
+.links a[aria-current] .world {
+    outline: 1px solid #94ebff;
+    outline-offset: 4px;
+    box-shadow: 0 0 14px 3px #6adaff88;
+}
+
+@media (min-width: 1024px) and (min-height: 530px) {
+    .route {
+        top: 50%;
+        bottom: auto;
+        right: clamp(4px, 1vw, 22px);
+        transform: translateY(-50%);
+        --step: clamp(56px, 8vh, 76px);
+    }
+    .trigger { display: none; }
+    .links {
+        display: block;
+        position: relative;
+        bottom: auto;
+        right: auto;
+        width: 48px;
+        padding: 0;
+        max-height: none;
+        overflow: visible;
+        background: #040c217d;
+        border-radius: 2rem;
+        border-color: #b3ddff24;
+    }
+    .links a {
+        height: var(--step);
+        padding: 0;
+        justify-content: center;
+    }
+    .links a[aria-current] { background: transparent; }
+    .label {
+        position: absolute;
+        right: calc(100% + .7rem);
+        width: max-content;
+        padding: .4rem .85rem;
+        color: #d8f7ff;
+        border: 1px solid #92edff55;
+        background: #071228;
+        border-radius: .65rem;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    .links a:is(:hover,:focus-visible) .label { visibility: visible; }
+    .track {
+        display: block;
+        position: absolute;
+        pointer-events: none;
+        inset: calc(var(--step) / 2) 0;
+        background: linear-gradient(#8bdfff55, #b998f766) center / 1px 100% no-repeat;
+    }
+    .track div { height: 100%; }
+    .track svg {
+        position: absolute;
+        left: -12px;
+        top: -16px;
+        filter: drop-shadow(0 0 4px #72e3ffb3);
+    }
+}

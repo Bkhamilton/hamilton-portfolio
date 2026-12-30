@@ -4,22 +4,22 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    z-index: 1;
+    z-index: 20;
 }
 
-html[data-motion="on"] .action:is(:hover, :focus-visible) + .shooting-stars {
+body:has(:is(.action, nav a, #intro a[aria-label], #projects a):is(:hover, :focus-visible)) > .shooting-stars {
     display: block;
 }
 
 .shooting-stars span {
     position: absolute;
-    width: 4px;
-    height: 4px;
-    top: -4px;
+    width: 5px;
+    height: 5px;
+    top: -5px;
     background: white;
     border-radius: 50%;
     box-shadow: 0 0 6px 2px #aff5ff, 0 0 18px 4px #65baff;
-    animation: meteor ease-in both;
+    animation: meteor linear infinite both;
 }
 
 .shooting-stars span::after {
@@ -27,7 +27,7 @@ html[data-motion="on"] .action:is(:hover, :focus-visible) + .shooting-stars {
     position: absolute;
     top: 1px;
     width: clamp(90px, 18vw, 280px);
-    height: 2px;
+    height: 3px;
     background: linear-gradient(90deg, white, #8eeaffaa 25%, transparent);
     transform-origin: left;
     transform: rotate(-55deg);
@@ -35,6 +35,6 @@ html[data-motion="on"] .action:is(:hover, :focus-visible) + .shooting-stars {
 
 @keyframes meteor {
     from { transform: translate3d(0, 0, 0); opacity: 0; }
-    12%, 75% { opacity: 1; }
+    4%, 75% { opacity: 1; }
     to { transform: translate3d(-77vh, 110vh, 0); opacity: 0; }
 }

@@ -1,7 +1,6 @@
 import { MotionToggle } from "../Helpers/Motion";
 import Image from "next/image";
 import Link from "next/link";
-import ShootingStars from "../Helpers/ShootingStars";
 import ProjectDisplay from "./ProjectDisplay";
 
 interface Project {
@@ -40,7 +39,6 @@ export default function ProjectPage({ project }: { project: Project }) {
                 <a href={project.link} target="_blank" rel="noopener noreferrer" className="action mt-8">
                     {destination} ↗
                 </a>
-                <ShootingStars />
             </article>
         </main>
     );

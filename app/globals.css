@@ -100,11 +100,28 @@ nav a { padding-block: .75rem; }
   color: #051425;
   box-shadow: 0 0 24px #65daff40;
 }
-html:not([data-motion="on"]) { scroll-behavior: auto; }
-html:not([data-motion="on"]) .portrait::after,
-html:not([data-motion="on"]) :is(.glint, .planets img) {
+/* Native scroll timelines and hover work before React mounts. */
+.sky-object { position: absolute; }
+@supports (animation-timeline: scroll(root block)) {
+  .sky-object {
+    animation: sky-travel linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes sky-travel {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  66.6667% {
+    transform: translate3d(calc(var(--cross) * 2 / 3), calc(var(--travel) * 2 / 3), 0) scale(1);
+  }
+  to { transform: translate3d(var(--cross), var(--travel), 0) scale(var(--end-scale)); }
+}
+
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] .portrait::after,
+html[data-motion="off"] :is(.glint, .sky-object, .planets img) {
   animation: none !important;
 }
+html[data-motion="off"] .shooting-stars { display: none !important; }
 @media (max-width: 767px) {
   .planets { opacity: .65; }
   .planets img { width: 70%; }

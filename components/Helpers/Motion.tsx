@@ -2,22 +2,17 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-const Motion = createContext({ enabled: false, toggle: () => {} });
+const Motion = createContext({ enabled: true, toggle: () => {} });
 const key = "portfolio-motion";
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-    const [enabled, setEnabled] = useState(false);
+    const [enabled, setEnabled] = useState(true);
 
     useEffect(() => {
-        const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const followSystem = () => setEnabled(!preference.matches);
-        followSystem();
+        // Only an explicit choice in this portfolio overrides the default.
         try {
-            const saved = localStorage.getItem(key);
-            if (saved !== null) setEnabled(saved === "on");
+            if (localStorage.getItem(key) === "off") setEnabled(false);
         } catch { /* Storage is optional. */ }
-        preference.addEventListener("change", followSystem);
-        return () => preference.removeEventListener("change", followSystem);
     }, []);
 
     useEffect(() => {
@@ -42,8 +37,8 @@ export function MotionToggle() {
     const { enabled, toggle } = useContext(Motion);
     return (
         <button type="button" aria-label="Sky motion" aria-pressed={enabled} onClick={toggle}
-            className="py-3 text-sm text-cyan-200 hover:text-white">
-            Motion {enabled ? "on" : "off"}
+            className="rounded-full border border-cyan-200/40 px-4 py-2 text-sm text-cyan-200 hover:bg-cyan-200/10">
+            {enabled ? "Pause motion" : "Enable motion"}
         </button>
     );
 }

@@ -32,7 +32,7 @@ function Belt() {
         <i key={i} style={{
             left: (i * 31) % 101 + "%",
             top: (i * 17) % 35 + "%",
-            width: 6 + (i * 13) % 27,
+            width: 8 + (i * 13) % 33,
             opacity: 0.32 + (i % 5) / 8,
             transform: `translateY(${(i * 31) % 101 * 0.48}vh) rotate(${i * 83}deg)`,
         }} />
@@ -65,7 +65,7 @@ export default function Journey() {
                 previous = index;
                 setActive(index);
             }
-            if (!ship.current) return;
+            if (!ship.current || !route.current) return;
             let step = index;
             if (motion) {
                 step = 0;
@@ -75,6 +75,7 @@ export default function Journey() {
                 }
             }
             ship.current.style.transform = `translateY(${100 * step / last}%)`;
+            route.current.style.setProperty("--progress", String(step / last));
         }
 
         function schedule() {
@@ -134,14 +135,14 @@ export default function Journey() {
                     aria-expanded={open} aria-controls="journey-links" onClick={() => setOpen(!open)}>
                     <Ship />
                     {stops[active].label}
-                    <span aria-hidden="true">{open ? "×" : "⌃"}</span>
+                    <span>Sections {open ? "×" : "⌃"}</span>
                 </button>
                 <div className={styles.links} id="journey-links" data-open={open}>
                     <div className={styles.track} aria-hidden="true">
                         <div ref={ship}><Ship /></div>
                     </div>
                     {stops.map(({ id, label, scene }, index) => (
-                        <a key={id} href={`#${id}`} aria-current={active === index ? "location" : undefined}
+                        <a key={id} href={`#${id}`} aria-label={label} aria-current={active === index ? "location" : undefined}
                             onClick={() => setOpen(false)}>
                             <span className={styles.world} data-world={scene} aria-hidden="true" />
                             <span className={styles.label}>{label}</span>

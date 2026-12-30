@@ -40,6 +40,16 @@
     aspect-ratio: 1;
     background: url("/space/asteroid.webp") no-repeat center / contain;
 }
+.belt::before, .belt::after {
+    content: "";
+    position: absolute;
+    width: clamp(70px, 9vw, 160px);
+    aspect-ratio: 1;
+    background: url("/space/asteroid.webp") center / contain no-repeat;
+    opacity: .7;
+}
+.belt::before { left: -2%; top: 14%; transform: rotate(45deg); }
+.belt::after { right: -2%; bottom: 22%; transform: rotate(-75deg) scale(.8); }
 .jupiter {
     background: radial-gradient(ellipse at 95% 52%, #cb85403d, transparent 56%);
 }
@@ -51,7 +61,7 @@
     width: 70vmin;
     aspect-ratio: 1.088;
     background: url("/space/jupiter.webp") no-repeat center / contain;
-    mix-blend-mode: screen;
+    mask-image: radial-gradient(ellipse 41% 47% at 41.5% 54%, black 88%, transparent 100%);
     opacity: .65;
 }
 .aurora {
@@ -85,8 +95,8 @@
 /* Small screens use a single disclosure rather than seven fixed targets. */
 .route {
     position: fixed;
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    right: 0;
+    bottom: 0;
     z-index: 30;
     font-size: .875rem;
 }
@@ -97,22 +107,36 @@
     box-shadow: 0 8px 32px #02041866;
 }
 .trigger {
-    margin-left: auto;
     display: flex;
     gap: .65rem;
-    padding: .5rem .9rem;
+    padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom));
     align-items: center;
     min-height: 44px;
-    border-radius: 2rem;
+    border-radius: 0;
+    border-width: 1px 0 0;
     color: #e1f6ff;
 }
 .trigger svg { width: 16px; height: 24px; transform: rotate(-135deg); }
-.trigger span { color: #93edff; font-size: 1.2rem; line-height: 1; }
+.trigger span { margin-left: auto; color: #93edff; }
+.trigger::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, #6499ff, #8cf6ff);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+}
+@media (max-width: 1023px), (max-height: 529px) {
+    :global(html):has(.route) { scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+    .route { width: 100%; }
+    .trigger { width: 100%; }
+}
 .links {
     display: none;
     position: absolute;
     bottom: calc(100% + .6rem);
-    right: 0;
+    right: 12px;
     padding: .5rem;
     width: min(15rem, 92vw);
     max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom));
@@ -174,6 +198,7 @@
         display: block;
         position: relative;
         bottom: auto;
+        right: auto;
         width: 48px;
         padding: 0;
         max-height: none;

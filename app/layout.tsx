@@ -1,3 +1,4 @@
+import { MotionProvider } from "@/components/Helpers/Motion";
 import type { Metadata } from "next";
 import { Geist, Orbitron, Rajdhani } from "next/font/google";
 import StarsBackground from "@/components/Helpers/StarsBackground";
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body className={`${sans.variable} ${orbitron.variable} ${rajdhani.variable} antialiased`}>
                 <StarsBackground />
                 <a className="email-rail" href="mailto:bkhamilton310@gmail.com">bkhamilton310@gmail.com</a>
-                {children}
+                <MotionProvider>{children}</MotionProvider>
             </body>
         </html>
     );

@@ -1,2 +1,0 @@
-#resume .shooting-stars { display: none; }
-#resume .action:is(:hover, :focus-visible) + .shooting-stars { display: block; }

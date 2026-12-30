@@ -1,18 +1,15 @@
-import React from 'react';
-import './ShootingStars.css'; // Create a CSS file for the styles
+import "./ShootingStars.css";
 
-interface ShootingStarsProps {
-    count?: number; // Number of shooting stars (default is 5)
-}
-
-const ShootingStars: React.FC<ShootingStarsProps> = ({ count = 5 }) => {
+export default function ShootingStars() {
     return (
         <div aria-hidden="true" className="shooting-stars">
-            {[...Array(count)].map((_, index) => (
-                <span key={index} className={`shoot-star star-${index + 1}`}></span>
+            {[18, 69, 42, 93, 55, 115, 31, 81, 103].map((x, i) => (
+                <span key={x} style={{
+                    left: x + "%",
+                    animationDelay: i * 0.14 + "s",
+                    animationDuration: 1.1 + (i % 3) * 0.22 + "s",
+                }} />
             ))}
         </div>
     );
-};
-
-export default ShootingStars;
+}

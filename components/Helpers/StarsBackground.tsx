@@ -3,52 +3,62 @@
 import { useEffect, useRef } from "react";
 
 export default function StarsBackground() {
-    const starsContainerRef = useRef<HTMLDivElement | null>(null);
+    const canvas = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
-        const createStars = () => {
-            if (!starsContainerRef.current) return;
+        const sky = canvas.current;
+        const ctx = sky?.getContext("2d");
+        if (!sky || !ctx) return;
 
-            // Number of stars to create
-            const pageHeight = document.documentElement.scrollHeight;
-            const baseStarDensity = 0.1;
-            const starCount = Math.floor(pageHeight * baseStarDensity);
-
-            // Create stars only once
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement("div");
-                star.classList.add("star");
-
-                // Randomly assign size
-                const randomSize = Math.random();
-                if (randomSize < 0.25) {
-                    star.classList.add("small");
-                } else if (randomSize < 0.7) {
-                    star.classList.add("medium");
-                } else if (randomSize > 0.98) {
-                    star.classList.add("xlarge");
-                } else {
-                    star.classList.add("large");
+        // Only rasterize on size changes. A stable seed keeps the sky in place.
+        const draw = () => {
+            const width = sky.clientWidth;
+            const height = sky.clientHeight;
+            if (!width || !height) return;
+            const ratio = Math.min(window.devicePixelRatio, 2, Math.sqrt(5000000 / (width * height)));
+            sky.width = Math.round(width * ratio);
+            sky.height = Math.round(height * ratio);
+            ctx.scale(ratio, ratio);
+            let seed = 310;
+            const random = () => {
+                seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+                return seed / 4294967296;
+            };
+            const count = Math.min(2600, Math.ceil(width * height / 1250));
+            const colors = ["#edf7ff", "#bfdcff", "#fff1cf", "#a9caff"];
+            for (let i = 0; i < count; i++) {
+                const x = random() * width;
+                const y = random() * height;
+                const radius = 0.42 + Math.pow(random(), 6) * 1.15;
+                ctx.fillStyle = colors[Math.floor(random() * colors.length)];
+                ctx.globalAlpha = 0.25 + random() * 0.68;
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fill();
+                if (radius > 1.45) {
+                    ctx.globalAlpha = 0.3;
+                    ctx.fillRect(x - 4, y - 0.4, 8, 0.8);
+                    ctx.fillRect(x - 0.4, y - 4, 0.8, 8);
                 }
-
-                // Randomly position stars
-                star.style.top = `${Math.random() * 100}%`;
-                star.style.left = `${Math.random() * 100}%`;
-
-                // Randomize animation delay and duration
-                star.style.animationDelay = `${Math.random() * 5}s`;
-                star.style.animationDuration = `${2 + Math.random() * 3}s`;
-
-                starsContainerRef.current.appendChild(star);
             }
         };
 
-        createStars();
+        const observer = new ResizeObserver(draw);
+        observer.observe(sky);
+        return () => observer.disconnect();
     }, []);
 
     return (
-        <div className="absolute inset-0 z-0">
-            <div className="stars" ref={starsContainerRef}></div>
+        <div aria-hidden="true" className="sky">
+            <canvas ref={canvas} className="w-full h-full" />
+            {Array.from({ length: 18 }, (_, i) => (
+                <span key={i} className="glint" style={{
+                    left: (i * 37 + 4) % 100 + "%",
+                    top: (i * 53 + 11) % 100 + "%",
+                    animationDelay: -i * 0.73 + "s",
+                    animationDuration: 4 + i % 5 + "s",
+                }} />
+            ))}
         </div>
     );
 }

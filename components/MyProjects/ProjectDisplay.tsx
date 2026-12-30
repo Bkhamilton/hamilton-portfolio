@@ -1,44 +1,34 @@
-import React from 'react';
-import projectData from '@/data/projectsData.json'; // Import your JSON data
+import projectData from "@/data/projectsData.json";
 
-const ProjectDisplay = ({ projectName }: { projectName: string }) => {
-    const project = projectData.projects.find(proj => proj.title === projectName);
+export default function ProjectDisplay({ projectName, fallback }: { projectName: string; fallback: string }) {
+    const project = projectData.projects.find(item => item.title === projectName);
+    if (!project) return <p>{fallback}</p>;
 
-    if (!project) {
-        return <p className="text-center text-red-500 font-semibold">Project not found.</p>;
-    }
+    const sections = [
+        { heading: "Key features", items: project.keyFeatures },
+        { heading: "Technical implementation", items: project.technicalImplementation },
+    ];
 
     return (
-        <div className="bg-white/10 backdrop-blur-md rounded-lg border border-white/10 shadow-lg p-8 text-white">
-            {/* Project Title */}
-            <h1 className="text-3xl font-bold mb-4">{project.title}</h1>
-            <p className="text-lg mb-6">{project.overview}</p>
-
-            {/* Key Features Section */}
-            <h2 className="text-2xl font-semibold mb-4 text-green-300">Key Features</h2>
-            <ul className="list-disc list-inside space-y-2 mb-6">
-                {project.keyFeatures.map((feature, index) => (
-                    <li key={index} className="text-base">
-                        <strong className="text-green-400">{feature.title}:</strong> {feature.description}
-                    </li>
-                ))}
-            </ul>
-
-            {/* Technical Implementation Section */}
-            <h2 className="text-2xl font-semibold mb-4 text-blue-300">Technical Implementation</h2>
-            <ul className="list-disc list-inside space-y-2 mb-6">
-                {project.technicalImplementation.map((tech, index) => (
-                    <li key={index} className="text-base">
-                        <strong className="text-blue-400">{tech.title}:</strong> {tech.description}
-                    </li>
-                ))}
-            </ul>
-
-            {/* Why BetSmarter Section */}
-            <h2 className="text-2xl font-semibold mb-4 text-yellow-300">Why {project.title}?</h2>
-            <p className="text-base">{project.why}</p>
+        <div className="space-y-8 leading-relaxed text-slate-200">
+            <p className="text-lg">{project.overview}</p>
+            {sections.map(({ heading, items }) => (
+                <section key={heading}>
+                    <h2 className="mb-4 text-xl text-cyan-200">{heading}</h2>
+                    <ul className="space-y-4">
+                        {items.map(item => (
+                            <li key={item.title}>
+                                <strong className="block text-white">{item.title}</strong>
+                                {item.description}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+            <section>
+                <h2 className="mb-4 text-xl text-cyan-200">Why {project.title}?</h2>
+                <p>{project.why}</p>
+            </section>
         </div>
     );
-};
-
-export default ProjectDisplay;
+}

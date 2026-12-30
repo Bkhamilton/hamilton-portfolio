@@ -1,36 +1,15 @@
-'use client';
-import React, { useState } from 'react';
-import ShootingStars from '../Helpers/ShootingStars';
-import './Resume.css'; // Create a CSS file for the styles
+import ShootingStars from "../Helpers/ShootingStars";
+import "./Resume.css";
 
-const Resume = () => {
-    const [isHovered, setIsHovered] = useState(false);
-
+export default function Resume() {
     return (
-        <section
-            className="resume-section"
-        >
-            <div className="text-center">
-                <h2 className="text-4xl font-bold mb-4">Resume</h2>
-                <p className="text-lg mb-8">
-                    Here you can find my professional experience, education, and skills.
-                </p>
-                <a
-                    href="/hamilton-resume.pdf"
-                    className="holographic-button"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}
-                >
-                    <h2>Download Resume</h2>
-                </a>
-            </div>
-
-            {/* Shooting Stars */}
-            {isHovered && <ShootingStars count={5} />}
+        <section id="resume" className="relative flex min-h-[75svh] flex-col items-center justify-center overflow-hidden py-20 text-center">
+            <h2>Resume</h2>
+            <p className="my-6 text-slate-200">My experience, education and technical skills in one PDF.</p>
+            <a href="/hamilton-resume.pdf" download className="action">Download resume ↓</a>
+            <ShootingStars />
+            <a className="relative z-10 mt-10 text-cyan-200" href="mailto:bkhamilton310@gmail.com">bkhamilton310@gmail.com</a>
+            <a href="#intro" className="relative z-10 mt-8 p-3 text-sm">Back to top ↑</a>
         </section>
     );
-};
-
-export default Resume;
+}

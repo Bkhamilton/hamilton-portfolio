@@ -71,16 +71,16 @@
             "technicalImplementation": [
                 {
                     "title": "Frontend",
-                    "description": "Built with React for a responsive and dynamic user interface."
+                    "description": "Built with React Native for iOS."
                 },
                 {
                     "title": "Backend",
-                    "description": "Utilizes Local SQLite for secure data storage and real-time updates."
+                    "description": "Stores workout data locally with SQLite."
                 }
             ],
             "why": "TrackLifts aims to empower weightlifters by providing them with the tools they need to track their progress and achieve their fitness goals.",
             "link": "https://apps.apple.com/us/app/tracklifts/id6749166165",
-            "image": "/logos/TrackLifts.png"
+            "image": ""
         },
         {
             "id": "nba-analysis",
@@ -109,7 +109,7 @@
             ],
             "why": "NBA Analysis serves as a valuable resource for fans and analysts alike, offering data-driven insights to enhance their understanding of the game.",
             "link": "https://github.com/Bkhamilton/NBA-Analysis",
-            "image": "/logos/NBAAnalysis.png"
+            "image": ""
         },
         {
             "id": "game-library",

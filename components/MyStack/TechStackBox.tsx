@@ -44,42 +44,17 @@ const logoMapping: { [key: string]: React.ReactNode } = {
 };
 
 const TechStackBox: React.FC<TechStackBoxProps> = ({ type, technologies }) => {
-    // Helper function to split the technologies array into chunks of 6
-    const chunkArray = (array: string[], chunkSize: number) => {
-        const chunks = [];
-        for (let i = 0; i < array.length; i += chunkSize) {
-            chunks.push(array.slice(i, i + chunkSize));
-        }
-        return chunks;
-    };
-
-    const technologyChunks = chunkArray(technologies, 5);
-
     return (
-        <div className="flex flex-col md:flex-row mb-8">
-            <div className="text-left md:w-1/5">
-                <h2 className="text-lg font-semibold mb-2">{type}</h2>
-            </div>
-            <div className="w-full text-left flex bg-white/20 backdrop-blur-lg rounded-lg border border-white/10 shadow-lg p-4">
-                {technologyChunks.map((chunk, columnIndex) => (
-                    <ul key={columnIndex} className="space-y-2 w-1/2">
-                        {chunk.map((tech, index) => (
-                            <li
-                                key={index}
-                                className="text-xl flex items-center space-x-2"
-                            >
-                                {/* Render the logo if it exists in logoMapping */}
-                                {logoMapping[tech] && (
-                                    <span className="flex items-center justify-center">
-                                        {logoMapping[tech] as React.ReactNode}
-                                    </span>
-                                )}
-                                <p className='text-2xl'>{tech}</p>
-                            </li>
-                        ))}
-                    </ul>
+        <div className="grid gap-4 py-6 md:grid-cols-[10rem_1fr]">
+            <h3 className="text-2xl text-cyan-200">{type}</h3>
+            <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-4">
+                {technologies.map(tech => (
+                    <li key={tech} className="flex items-center gap-3">
+                        <span aria-hidden="true" className="text-xl">{logoMapping[tech]}</span>
+                        {tech}
+                    </li>
                 ))}
-            </div>
+            </ul>
         </div>
     );
 };

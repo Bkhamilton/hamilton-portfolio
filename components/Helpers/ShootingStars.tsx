@@ -7,7 +7,7 @@ interface ShootingStarsProps {
 
 const ShootingStars: React.FC<ShootingStarsProps> = ({ count = 5 }) => {
     return (
-        <div className="shooting-stars">
+        <div aria-hidden="true" className="shooting-stars">
             {[...Array(count)].map((_, index) => (
                 <span key={index} className={`shoot-star star-${index + 1}`}></span>
             ))}

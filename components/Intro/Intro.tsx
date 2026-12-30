@@ -19,9 +19,9 @@ export default function Intro() {
                     <h1 className="text-5xl leading-none sm:text-6xl lg:text-7xl">Ben Hamilton</h1>
                     <p className="display mt-3 text-lg text-cyan-200 sm:text-2xl">Software Developer</p>
                     <p className="mt-5 max-w-md text-lg text-slate-200">
-                        I work on web and mobile applications at Carroll Enterprises. Outside work, I built and shipped TrackLifts for iOS.
+                        I work with C#, .NET and Angular at Carroll Enterprises. I also built and published TrackLifts, an iOS app for strength training.
                     </p>
-                    <div className="my-6 flex flex-wrap items-center gap-2 text-3xl">
+                    <div className="my-6 flex flex-wrap items-center gap-2 text-3xl max-sm:[&>a:first-child]:basis-full max-sm:[&>a:first-child]:text-center">
                         <a href="#projects" className="action mr-3">View projects ↓</a>
                         <ShootingStars />
                         <a aria-label="LinkedIn" href="https://www.linkedin.com/in/benkhamilton/" className="p-2"><AiFillLinkedin /></a>

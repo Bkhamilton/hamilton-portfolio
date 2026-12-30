@@ -32,24 +32,16 @@
     opacity: .78;
 }
 .belt {
+    mix-blend-mode: screen;
     background: linear-gradient(25deg, transparent 25%, #998fc720 47%, transparent 69%);
 }
 .belt i {
     position: absolute;
     display: block;
     aspect-ratio: 1;
-    background: url("/space/asteroid.webp") no-repeat center / contain;
+    background: url("/orbit/gaspra.webp") no-repeat center / contain;
 }
-.belt::before, .belt::after {
-    content: "";
-    position: absolute;
-    width: clamp(70px, 9vw, 160px);
-    aspect-ratio: 1;
-    background: url("/space/asteroid.webp") center / contain no-repeat;
-    opacity: .7;
-}
-.belt::before { left: -2%; top: 14%; transform: rotate(45deg); }
-.belt::after { right: -2%; bottom: 22%; transform: rotate(-75deg) scale(.8); }
+.belt i:nth-child(even) { background-image: url("/orbit/ida.webp"); }
 .jupiter {
     background: radial-gradient(ellipse at 95% 52%, #cb85403d, transparent 56%);
 }

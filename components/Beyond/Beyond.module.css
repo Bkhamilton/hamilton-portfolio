@@ -1,0 +1,118 @@
+.scene {
+    display: grid;
+    align-items: center;
+    border: 1px solid #adcfff38;
+    border-radius: 1.5rem;
+    background: radial-gradient(circle at 23% 48%, #372a6f80, transparent 48%),
+                linear-gradient(115deg, #071129ad, #0b1328f5);
+    padding: 1rem 0;
+    isolation: isolate;
+}
+.map {
+    position: relative;
+    width: min(100%, 31rem);
+    aspect-ratio: 1;
+    justify-self: center;
+    container-type: inline-size;
+}
+.orbit, .orbit::before, .orbit::after {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #afcaff4d;
+    inset: 11%;
+}
+.orbit::before, .orbit::after { content: ""; }
+.orbit::before { inset: 14%; border-style: dashed; opacity: .65; }
+.orbit::after { inset: -9%; border-color: #afcaff1a; }
+.planet {
+    position: absolute;
+    inset: 35%;
+    transform: rotate(-19deg);
+}
+.sphere {
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 26% 22%, #ffffff44, transparent 34%, #1a0e5340 52%, #090625ed 79%),
+        linear-gradient(172deg, #ffdfdd 2%, #faad9d 20%, #b47fcb 24%, #f5aaa7 27%,
+          #c175bf 38%, #996dd8 40%, #7d5ccf 47%, #6346b7 50%, #a677cf 52%, #4f43b2 66%, #312381 85%);
+    box-shadow: inset 2px 3px 5px #ffdfdc99, 0 0 3rem #a374ef66, 0 0 5rem #7464ff44;
+}
+/* Two halves let the rings pass behind the planet on the far side. */
+.planet::before, .planet::after {
+    content: "";
+    position: absolute;
+    inset: 34% -36%;
+    border: 1.1cqw solid #c6beffba;
+    box-shadow: 0 0 0 .45cqw #40347866, 0 0 0 .7cqw #d0dcff99;
+    border-radius: 50%;
+}
+.planet::before { z-index: -1; }
+.planet::after { clip-path: inset(50% -10% -25%); }
+.choice {
+    position: absolute;
+    display: grid;
+    justify-items: center;
+    transform: translate(-50%, -40%);
+    cursor: pointer;
+    gap: .35rem;
+    white-space: nowrap;
+    color: var(--tint);
+}
+.badge {
+    display: grid;
+    width: clamp(2.8rem, 13cqw, 4rem);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    font-size: clamp(1.4rem, 6.5cqw, 2rem);
+    border: 1px solid currentColor;
+    background: #101831;
+}
+.label {
+    font-weight: 500;
+    font-size: clamp(.69rem, 3.5cqw, .9rem);
+    color: #eef4ff;
+    text-shadow: 0 1px 4px #02051c;
+}
+.choice input:checked + .badge {
+    color: #081123;
+    background: var(--tint);
+    box-shadow: 0 0 0 4px #0c1227, 0 0 0 5px var(--tint);
+}
+.choice input:focus-visible + .badge { outline: 3px solid white; outline-offset: 8px; }
+.preview {
+    display: none;
+    position: absolute;
+    top: calc(100% + .3rem);
+    font-size: .75rem;
+    padding: .25rem .5rem;
+    border-radius: .4rem;
+    background: #05091b;
+    pointer-events: none;
+}
+@media (hover: hover) and (min-width: 640px) {
+    .choice:hover .preview { display: block; }
+    .choice:hover .label { color: var(--tint); }
+}
+:global(html[data-motion="on"]) .badge { transition: transform .2s ease; }
+:global(html[data-motion="on"]) .choice:hover .badge { transform: translateY(-3px); }
+.story { padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem) 2rem; }
+.category {
+    font-size: .75rem;
+    letter-spacing: .15em;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+.link {
+    display: inline-block;
+    color: var(--accent);
+    border-bottom: 1px solid currentColor;
+    padding-block: .5rem;
+}
+.link:hover { color: white; }
+@media (min-width: 900px) {
+    .scene { grid-template-columns: 1fr 1fr; padding: 1.5rem; }
+    .story { padding-right: 1.5rem; }
+}

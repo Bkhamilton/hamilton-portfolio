@@ -1,3 +1,4 @@
+import Journey from "@/components/Journey/Journey";
 import Beyond from '@/components/Beyond/Beyond';
 import Intro from '@/components/Intro/Intro';
 import Image from 'next/image';
@@ -10,6 +11,7 @@ import MyWork from "@/components/MyWork/MyWork";
 export default function Home() {
     return (
         <>
+            <Journey />
             <ParallaxEffects />
             <main className="relative mx-auto max-w-7xl px-5 md:px-16">
                 <Intro />

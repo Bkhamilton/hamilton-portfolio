@@ -100,11 +100,12 @@ nav a { padding-block: .75rem; }
   color: #051425;
   box-shadow: 0 0 24px #65daff40;
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .shooting-stars { display: none !important; }
+html:not([data-motion="on"]) { scroll-behavior: auto; }
+html:not([data-motion="on"]) .portrait::after,
+html:not([data-motion="on"]) :is(.glint, .planets img) {
+  animation: none !important;
+}
+@media (max-width: 767px) {
+  .planets { opacity: .65; }
+  .planets img { width: 70%; }
 }

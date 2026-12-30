@@ -1,8 +1,8 @@
+import { MotionToggle } from "../Helpers/Motion";
 import Image from "next/image";
 import Link from "next/link";
 import ShootingStars from "../Helpers/ShootingStars";
 import ProjectDisplay from "./ProjectDisplay";
-import "./ProjectPage.css";
 
 interface Project {
     title: string;
@@ -17,7 +17,10 @@ export default function ProjectPage({ project }: { project: Project }) {
         : project.link.startsWith("https://apps.apple.com/") ? "View on the App Store" : "Visit website";
     return (
         <main className="relative mx-auto max-w-4xl px-5 py-8 md:px-14">
-            <Link href="/#projects" className="inline-block py-4 text-cyan-200">← All projects</Link>
+            <div className="flex items-center justify-between">
+                <Link href="/#projects" className="inline-block py-4 text-cyan-200">← All projects</Link>
+                <MotionToggle />
+            </div>
             <article className="glass relative overflow-hidden p-6 sm:p-10">
                 <header className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
                     <div>

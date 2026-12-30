@@ -1,5 +1,4 @@
 import ShootingStars from "../Helpers/ShootingStars";
-import "./Resume.css";
 
 export default function Resume() {
     return (

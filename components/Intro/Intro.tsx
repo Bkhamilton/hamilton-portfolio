@@ -1,3 +1,5 @@
+import { MotionToggle } from "../Helpers/Motion";
+import ShootingStars from "../Helpers/ShootingStars";
 import Image from "next/image";
 import { AiFillGithub, AiFillLinkedin, AiFillMail } from "react-icons/ai";
 
@@ -9,6 +11,7 @@ export default function Intro() {
                 <a href="#my-stack">Stack</a>
                 <a href="#my-work">Work</a>
                 <a href="#resume">Resume</a>
+                <MotionToggle />
             </nav>
             <div className="grid flex-1 items-center gap-8 py-8 md:grid-cols-[3fr_2fr]">
                 <div className="glass p-6 sm:p-10">
@@ -19,6 +22,7 @@ export default function Intro() {
                     </p>
                     <div className="my-6 flex flex-wrap items-center gap-2 text-3xl">
                         <a href="#projects" className="action mr-3">View projects ↓</a>
+                        <ShootingStars />
                         <a aria-label="LinkedIn" href="https://www.linkedin.com/in/benkhamilton/" className="p-2"><AiFillLinkedin /></a>
                         <a aria-label="GitHub" href="https://github.com/Bkhamilton" className="p-2"><AiFillGithub /></a>
                         <a aria-label="Email Ben" href="mailto:bkhamilton310@gmail.com" className="p-2"><AiFillMail /></a>

@@ -1,17 +1,29 @@
-import projectData from "@/data/projectsData.json";
+import Image from "next/image";
+import projects from "@/data/projects.json";
 
-export default function ProjectDisplay({ projectName, fallback }: { projectName: string; fallback: string }) {
-    const project = projectData.projects.find(item => item.title === projectName);
-    if (!project) return <p>{fallback}</p>;
+type Project = (typeof projects)[keyof typeof projects];
 
+export default function ProjectDisplay({ project }: { project: Project }) {
     const sections = [
-        { heading: "Key features", items: project.keyFeatures },
-        { heading: "Technical implementation", items: project.technicalImplementation },
+        { heading: "How it works", items: project.keyFeatures },
+        { heading: "Engineering decisions", items: project.technicalImplementation },
     ];
-
     return (
         <div className="space-y-8 leading-relaxed text-slate-200">
+            {"stack" in project && (
+                <p className="text-sm text-cyan-200">{project.status} · {project.stack.join(" · ")}</p>
+            )}
             <p className="text-lg">{project.overview}</p>
+            {project.title === "TrackLifts" && (
+                <div className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-3">
+                    {[["workout", "Logging a set"], ["data", "Training frequency"], ["recovery", "Estimated soreness"]].map(([file, title]) => (
+                        <figure key={file}>
+                            <Image className="rounded-2xl" src={`/tracklifts/${file}.jpg`} width={221} height={480} alt={title} />
+                            <figcaption className="mt-2 text-center text-sm">{title}</figcaption>
+                        </figure>
+                    ))}
+                </div>
+            )}
             {sections.map(({ heading, items }) => (
                 <section key={heading}>
                     <h2 className="mb-4 text-xl text-cyan-200">{heading}</h2>
@@ -25,10 +37,7 @@ export default function ProjectDisplay({ projectName, fallback }: { projectName:
                     </ul>
                 </section>
             ))}
-            <section>
-                <h2 className="mb-4 text-xl text-cyan-200">Why {project.title}?</h2>
-                <p>{project.why}</p>
-            </section>
+            <p className="border-t border-white/15 pt-6">{project.why}</p>
         </div>
     );
 }

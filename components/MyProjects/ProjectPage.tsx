@@ -2,14 +2,9 @@ import { MotionToggle } from "../Helpers/Motion";
 import Image from "next/image";
 import Link from "next/link";
 import ProjectDisplay from "./ProjectDisplay";
+import projects from "@/data/projects.json";
 
-interface Project {
-    title: string;
-    date: string;
-    description: string;
-    link: string;
-    image: string;
-}
+type Project = (typeof projects)[keyof typeof projects];
 
 export default function ProjectPage({ project }: { project: Project }) {
     const destination = project.link.startsWith("https://github.com/") ? "View on GitHub"
@@ -17,7 +12,7 @@ export default function ProjectPage({ project }: { project: Project }) {
     return (
         <main className="relative mx-auto max-w-4xl px-5 py-8 md:px-14">
             <div className="flex items-center justify-between">
-                <Link href="/#projects" className="inline-block py-4 text-cyan-200">← All projects</Link>
+                <Link href={"stack" in project ? "/#projects" : "/#more-projects"} className="inline-block py-4 text-cyan-200">← Projects</Link>
                 <MotionToggle />
             </div>
             <article className="glass relative overflow-hidden p-6 sm:p-10">
@@ -35,7 +30,7 @@ export default function ProjectPage({ project }: { project: Project }) {
                         </span>
                     )}
                 </header>
-                <ProjectDisplay projectName={project.title} fallback={project.description} />
+                <ProjectDisplay project={project} />
                 <a href={project.link} target="_blank" rel="noopener noreferrer" className="action mt-8">
                     {destination} ↗
                 </a>

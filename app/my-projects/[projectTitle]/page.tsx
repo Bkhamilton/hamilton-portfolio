@@ -1,27 +1,27 @@
-import React from 'react';
-import { notFound } from 'next/navigation';
-import ProjectPage from '@/components/MyProjects/ProjectPage';
-import projects from '@/data/projects.json';
+import { notFound } from "next/navigation";
+import ProjectPage from "@/components/MyProjects/ProjectPage";
+import projects from "@/data/projects.json";
 
-export type paramsType = Promise<{ projectTitle: string }>;
+type Props = { params: Promise<{ projectTitle: string }> };
+const catalog = Object.entries(projects).map(([key, project]) => ({
+    slug: key.replace(/\s+/g, "-"),
+    project,
+}));
 
-// Generate static paths for all projects
-export async function generateStaticParams() {
-    return Object.keys(projects).map((projectTitle) => ({
-        projectTitle: projectTitle.replace(/\s+/g, '-'), // Convert spaces to hyphens
-      }));
+export function generateStaticParams() {
+    return catalog.map(({ slug }) => ({ projectTitle: slug }));
 }
 
-// Dynamic route component
-export default function ProjectDetails(props: { params: paramsType }) {
-    const { projectTitle } = React.use(props.params);
-    // Extract the project title from the params and replace hyphens with spaces
-    const lookupTitle = projectTitle.replace(/-/g, ' ');
-    const project = projects[lookupTitle as keyof typeof projects];
+async function getProject({ params }: Props) {
+    const { projectTitle } = await params;
+    return catalog.find(entry => entry.slug === projectTitle)?.project ?? notFound();
+}
 
-    if (!project) {
-        notFound(); // Show a 404 page if the project is not found
-    }
+export async function generateMetadata(props: Props) {
+    const project = await getProject(props);
+    return { title: `${project.title} | Ben Hamilton`, description: project.description };
+}
 
-    return <ProjectPage project={project} />;
+export default async function ProjectDetails(props: Props) {
+    return <ProjectPage project={await getProject(props)} />;
 }

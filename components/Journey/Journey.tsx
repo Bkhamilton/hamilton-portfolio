@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ParallaxEffects, { positionFlybys } from "../Helpers/ParallaxEffect";
 import { useMotion } from "../Helpers/Motion";
 import styles from "./Journey.module.css";
 
@@ -45,6 +46,7 @@ export default function Journey() {
     const route = useRef<HTMLDivElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
     const ship = useRef<HTMLDivElement>(null);
+    const flybys = useRef<HTMLDivElement>(null);
     const motion = useMotion();
 
     useEffect(() => {
@@ -74,6 +76,7 @@ export default function Journey() {
                     step += (y - positions[step]) / (positions[step + 1] - positions[step]);
                 }
             }
+            if (flybys.current) positionFlybys(flybys.current, step);
             ship.current.style.transform = `translateY(${100 * step / last}%)`;
             route.current.style.setProperty("--progress", String(step / last));
         }
@@ -121,6 +124,7 @@ export default function Journey() {
                     </div>
                 ))}
             </div>
+            <ParallaxEffects ref={flybys} />
             <div ref={route} role="navigation" aria-label="Section navigation" className={styles.route}
                 onBlur={event => {
                     if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);

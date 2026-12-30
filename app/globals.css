@@ -22,7 +22,7 @@ a:hover { color: #92edff; }
 :focus-visible { outline: 3px solid #92edff; outline-offset: 5px; }
 nav a { padding-block: .75rem; }
 
-.sky, .planets {
+.sky, .flybys {
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -45,7 +45,7 @@ nav a { padding-block: .75rem; }
 }
 @keyframes pulse-star { from { opacity: .15; } to { opacity: .95; } }
 @keyframes orbit { to { transform: rotate(360deg); } }
-.planets { mix-blend-mode: screen; }
+.flybys { mix-blend-mode: screen; }
 .glass {
   border: 1px solid #b3d9ff36;
   border-radius: 1.25rem;
@@ -100,29 +100,12 @@ nav a { padding-block: .75rem; }
   color: #051425;
   box-shadow: 0 0 24px #65daff40;
 }
-/* Native scroll timelines and hover work before React mounts. */
-.sky-object { position: absolute; }
-@supports (animation-timeline: scroll(root block)) {
-  .sky-object {
-    animation: sky-travel linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-@keyframes sky-travel {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  66.6667% {
-    transform: translate3d(calc(var(--cross) * 2 / 3), calc(var(--travel) * 2 / 3), 0) scale(1);
-  }
-  to { transform: translate3d(var(--cross), var(--travel), 0) scale(var(--end-scale)); }
-}
-
-html[data-motion="off"] { scroll-behavior: auto; }
-html[data-motion="off"] .portrait::after,
-html[data-motion="off"] :is(.glint, .sky-object, .planets img) {
+html:not([data-motion="on"]) { scroll-behavior: auto; }
+html:not([data-motion="on"]) .portrait::after,
+html:not([data-motion="on"]) .glint {
   animation: none !important;
 }
-html[data-motion="off"] .shooting-stars { display: none !important; }
 @media (max-width: 767px) {
-  .planets { opacity: .65; }
-  .planets img { width: 70%; }
+  .flybys { opacity: .67; }
+  .flybys img:first-child { top: 1.5vh; }
 }

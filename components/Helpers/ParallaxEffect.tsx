@@ -1,80 +1,42 @@
-"use client";
-
-import { type CSSProperties, useEffect, useRef } from "react";
 import Image from "next/image";
-import { useMotion } from "./Motion";
+import type { Ref } from "react";
 
-// Keep distinct vertical tracks in the open sky beside the content.
-// The station moves across the viewport and recedes in the last third.
-const objects = [
-    { name: "uranus", x: 2, y: 77, rise: 46, size: 35, opacity: 0.6, spin: 32 },
-    { name: "asteroid", x: 23, y: 142, rise: 125, size: 50, opacity: 0.8, spin: 32 },
-    { name: "neptune", x: 59, y: 44, rise: 29, size: 65, opacity: 0.8 },
-    { name: "mars", x: 95, y: 48, rise: 43, size: 35, opacity: 0.75, spin: 50 },
-    { name: "astronaut", x: 92, y: 96, rise: 73, size: 75, opacity: 0.9, spin: 70 },
-    { name: "moon", x: 5, y: 110, rise: 125, size: 65, opacity: 0.55 },
-    { name: "space_station", x: 7, y: 82, rise: 66, size: 55, opacity: 0.9 },
+// Time is measured in Journey stops (0 = Earth, 2 = the belt, 6 = sunrise).
+// Far objects cross several sections. Near rocks pass quickly in the margins.
+const tracks = [
+    { photo: "station", start: -0.6, end: 1.25, x: 6, dx: 43, y: 32, rise: 48, tilt: -20, turn: 30, size: 146, light: .84 },
+    { photo: "astronaut", start: 0.06, end: 1.45, x: 96, dx: -16, y: 94, rise: 121, tilt: -42, turn: 105, size: 84, light: .83 },
+    { photo: "ida", start: 1.1, end: 3.65, x: 97, dx: -11, y: 92, rise: 106, tilt: 16, turn: -90, size: 94, light: .67 },
+    { photo: "gaspra", start: 1.65, end: 2.7, x: 2, dx: 12, y: 101, rise: 113, tilt: 30, turn: 145, size: 155, light: .8 },
+    { photo: "ida", start: 2.4, end: 4.35, x: 17, dx: -15, y: 85, rise: 90, tilt: 130, turn: 62, size: 60, light: .52 },
+    { photo: "hubble", start: 3.15, end: 5.55, x: 96, dx: -18, y: 96, rise: 108, tilt: -15, turn: -44, size: 130, light: .84 },
+    { photo: "discovery", start: 4.65, end: 6.6, x: 2, dx: 29, y: 100, rise: 89, tilt: -63, turn: 46, size: 136, light: .87 },
 ];
 
-export default function ParallaxEffects() {
-    const layer = useRef<HTMLDivElement>(null);
-
-    const enabled = useMotion();
-
-    useEffect(() => {
-        // Browsers without scroll timelines use the same paths on scroll.
-        if (CSS.supports("animation-timeline: scroll(root block)")) return;
-        const nodes = Array.from(layer.current!.children) as HTMLElement[];
-        if (!enabled) {
-            nodes.forEach(node => node.style.removeProperty("transform"));
+export function positionFlybys(layer: HTMLDivElement, step: number) {
+    tracks.forEach((track, index) => {
+        const node = layer.children[index] as HTMLElement;
+        const t = (step - track.start) / (track.end - track.start);
+        if (t <= 0 || t >= 1) {
+            node.style.opacity = "0";
             return;
         }
-        let frame = 0;
-        let range = 1;
-        const update = () => {
-            frame = 0;
-            const progress = Math.min(1, Math.max(0, window.scrollY / range));
-            nodes.forEach((node, index) => {
-                const { name, rise } = objects[index];
-                const station = name === "space_station";
-                const x = station ? 82 * progress : 0;
-                // The station recedes from 55px to 35px in the last third.
-                const scale = station ? 1 - Math.max(0, progress * 3 - 2) * 20 / 55 : 1;
-                node.style.transform = `translate3d(${x}vw, ${-rise * progress}vh, 0) scale(${scale})`;
-            });
-        };
-        const schedule = () => {
-            if (!frame) frame = requestAnimationFrame(update);
-        };
-        const measure = () => {
-            range = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-            schedule();
-        };
-        const observer = new ResizeObserver(measure);
-        observer.observe(document.body);
-        window.addEventListener("scroll", schedule, { passive: true });
-        window.addEventListener("resize", measure);
-        measure();
-        return () => {
-            observer.disconnect();
-            window.removeEventListener("resize", measure);
-            window.removeEventListener("scroll", schedule);
-            cancelAnimationFrame(frame);
-        };
-    }, [enabled]);
+        const x = track.x + track.dx * t;
+        const y = track.y - track.rise * t;
+        const angle = track.tilt + track.turn * t;
+        node.style.opacity = String(track.light * Math.min(1, t * 5, (1 - t) * 5));
+        node.style.transform = `translate3d(${x}vw, ${y}vh, 0) translate(-50%, -50%) rotate(${angle}deg)`;
+    });
+}
 
+export default function ParallaxEffects({ ref }: { ref: Ref<HTMLDivElement> }) {
     return (
-        <div ref={layer} aria-hidden="true" className="planets">
-            {objects.map(({ name, size, x, y, opacity, spin, rise }) => (
-                <div key={name} className="sky-object" style={{
-                    width: size, left: x + "%", top: y + "%", opacity,
-                    "--travel": -rise + "vh",
-                    "--cross": name === "space_station" ? "82vw" : "0vw",
-                    "--end-scale": name === "space_station" ? 35 / 55 : 1,
-                } as CSSProperties}>
-                    <Image src={`/space/${name}.webp`} alt="" loading="eager" width={size} height={size}
-                        style={{ animation: spin ? `orbit ${spin}s linear infinite` : undefined }} />
-                </div>
+        <div ref={ref} aria-hidden="true" className="flybys">
+            {tracks.map(({ photo, size, start }) => (
+                <Image key={start} className="absolute left-0 top-0 opacity-0"
+                    src={photo === "astronaut" ? "/space/astronaut.webp" : `/orbit/${photo}.webp`}
+                    alt="" width={size} height={size} loading="eager"
+                    style={{ width: `min(${size}px, ${size / 11}vw)`, height: "auto" }} />
             ))}
         </div>
     );

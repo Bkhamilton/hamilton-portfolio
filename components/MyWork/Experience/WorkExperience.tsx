@@ -1,20 +1,21 @@
-import React from 'react';
+import Link from "next/link";
+import type { Role } from "@/data/experience";
 
-interface WorkExperienceProps {
-    companyName: string;
-    jobTitle: string;
-    startTime: string;
-    endTime: string;
-}
-
-const WorkExperience: React.FC<WorkExperienceProps> = ({ companyName, jobTitle, startTime, endTime }) => {
+export default function WorkExperience({ role }: { role: Role }) {
     return (
-        <div className="relative border-l border-cyan-200/30 pl-6 pb-8 last:pb-0 before:absolute before:left-[-5px] before:top-2 before:h-2.5 before:w-2.5 before:rounded-full before:bg-cyan-200">
-            <p className="text-cyan-200">{companyName}</p>
-            <h3 className="text-2xl font-bold text-left">{jobTitle}</h3>
-            <p className="text-sm opacity-75 text-left">{startTime} – {endTime}</p>
-        </div>
+        <li className="relative">
+            <span aria-hidden="true" className="absolute -left-[31px] top-9 h-3 w-3 rounded-full bg-cyan-200 shadow-[0_0_16px_#5defff] md:-left-[47px]" />
+            <Link href={`/experience/${role.slug}`} className="glass group grid gap-4 p-6 hover:border-cyan-200/70 md:grid-cols-[1fr_1.5fr] md:p-8">
+                <div>
+                    <p className="text-sm text-cyan-200">{role.dates}</p>
+                    <h3 className="mt-2 text-2xl leading-tight">{role.company}</h3>
+                    <p className="mt-1 text-slate-300">{role.title}</p>
+                </div>
+                <div>
+                    <p className="leading-relaxed text-slate-200">{role.summary}</p>
+                    <span className="mt-4 inline-block text-sm text-cyan-200 group-hover:underline">View experience →</span>
+                </div>
+            </Link>
+        </li>
     );
-};
-
-export default WorkExperience;
+}

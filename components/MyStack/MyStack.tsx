@@ -1,30 +1,27 @@
-import React from 'react';
-import TechStackBox from './TechStackBox';
+import Link from "next/link";
 
-const MyStack = () => {
+const skills = [
+    ["Web & mobile", "C#, .NET, JavaScript, Angular, Ionic, DNN, IIS", "/experience/carroll-enterprises"],
+    ["iOS development", "React Native, Expo, SQLite", "/my-projects/TrackLifts"],
+    ["Data & reporting", "SQL Server, T-SQL, Tableau", "/experience/spi-pharma"],
+    ["Web platforms", "React, Contentful, Gatsby", "/experience/tatum-robotics"],
+    ["Desktop automation", "Python, PowerShell, libvips", "/my-projects/Background-Randomizer"],
+];
+
+export default function MyStack() {
     return (
-        <section id="my-stack" className="py-16 md:py-24">
-            <h2 className="mb-8 text-center">My Tech Stack</h2>
-            <div className="glass divide-y divide-white/10 px-5 md:px-8">
-                <TechStackBox
-                    type="Front End"
-                    technologies={["JavaScript", "TypeScript", "React", "React Native", "Next.js", "Tailwind", "CSS", "HTML", "Swift", "SwiftUI"]}
-                />
-                <TechStackBox
-                    type="Back End"
-                    technologies={["Node.js", "Express", "GraphQL", ".NET", "Django", "Python"]}
-                />
-                <TechStackBox
-                    type="Database"
-                    technologies={["MongoDB", "PostgreSQL", "MySQL", "Firebase", "Contentful CMS", "Supabase"]}
-                />
-                <TechStackBox
-                    type="Tools"
-                    technologies={["Git", "AWS", "Tableau"]}
-                />
-            </div>
+        <section id="my-stack" className="glass px-6 py-7">
+            <h2 className="mb-3 text-2xl">Technical skills</h2>
+            <ul className="divide-y divide-white/10">
+                {skills.map(([label, tools, href]) => (
+                    <li key={label}>
+                        <Link className="group block py-3" href={href}>
+                            <h3 className="text-xl text-cyan-200 group-hover:underline">{label} →</h3>
+                            <p className="text-sm leading-relaxed text-slate-200">{tools}</p>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
         </section>
     );
-};
-
-export default MyStack;
+}

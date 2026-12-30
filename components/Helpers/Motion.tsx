@@ -2,26 +2,20 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-const Motion = createContext({ enabled: false, toggle: () => {} });
+const Motion = createContext({ enabled: true, toggle: () => {} });
 const key = "portfolio-motion";
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-    const [enabled, setEnabled] = useState<boolean | null>(null);
+    const [enabled, setEnabled] = useState(true);
 
     useEffect(() => {
-        const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const followSystem = () => setEnabled(!preference.matches);
-        followSystem();
+        // Only an explicit choice in this portfolio overrides the default.
         try {
-            const saved = localStorage.getItem(key);
-            if (saved === "on" || saved === "off") setEnabled(saved === "on");
+            if (localStorage.getItem(key) === "off") setEnabled(false);
         } catch { /* Storage is optional. */ }
-        preference.addEventListener("change", followSystem);
-        return () => preference.removeEventListener("change", followSystem);
     }, []);
 
     useEffect(() => {
-        if (enabled === null) return;
         document.documentElement.dataset.motion = enabled ? "on" : "off";
     }, [enabled]);
 
@@ -32,7 +26,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         } catch { /* Still allow the change in this tab. */ }
     }
 
-    return <Motion.Provider value={{ enabled: enabled ?? false, toggle }}>{children}</Motion.Provider>;
+    return <Motion.Provider value={{ enabled, toggle }}>{children}</Motion.Provider>;
 }
 
 export function useMotion() {

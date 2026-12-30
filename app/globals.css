@@ -122,14 +122,6 @@ html[data-motion="off"] :is(.glint, .sky-object, .planets img) {
   animation: none !important;
 }
 html[data-motion="off"] .shooting-stars { display: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="on"]) { scroll-behavior: auto; }
-  html:not([data-motion="on"]) .portrait::after,
-  html:not([data-motion="on"]) :is(.glint, .sky-object, .planets img) {
-    animation: none !important;
-  }
-  html:not([data-motion="on"]) .shooting-stars { display: none !important; }
-}
 @media (max-width: 767px) {
   .planets { opacity: .65; }
   .planets img { width: 70%; }

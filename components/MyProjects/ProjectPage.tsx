@@ -1,85 +1,44 @@
-'use client';
-
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import './ProjectPage.css'; // Ensure you have the CSS for styles
-import ShootingStars from '../Helpers/ShootingStars';
-import ProjectDisplay from './ProjectDisplay';
+import Image from "next/image";
+import Link from "next/link";
+import ShootingStars from "../Helpers/ShootingStars";
+import ProjectDisplay from "./ProjectDisplay";
+import "./ProjectPage.css";
 
 interface Project {
     title: string;
     date: string;
     description: string;
-    longDescription: string;
     link: string;
     image: string;
 }
 
-interface ProjectPageProps {
-    project: Project;
-}
-
-const ProjectPage: React.FC<ProjectPageProps> = ({ project }) => {
-    const [isHovered, setIsHovered] = useState(false);
-    const router = useRouter();
-
+export default function ProjectPage({ project }: { project: Project }) {
+    const destination = project.link.startsWith("https://github.com/") ? "View on GitHub"
+        : project.link.startsWith("https://apps.apple.com/") ? "View on the App Store" : "Visit website";
     return (
-        <div className="flex items-center justify-center px-8 bg-space-background bg-cover bg-center project-page">
-            {/* Back Button */}
-            <button
-                onClick={() => router.push('/')} // Navigate to the home page
-                className="absolute top-8 left-16 text-white text-4xl hover:text-gray-400 transition"
-                aria-label="Go back to home"
-            >
-                &#x276E; {/* Left caret symbol */}
-            </button>
-
-            {/* Glassmorphism Container */}
-            <div className="min-h-screen w-full max-w-4xl bg-white/10 backdrop-blur-md rounded-lg border border-white/10 shadow-lg p-8 overflow-y-auto z-10">
-                {/* Top Section: Title and Logo */}
-                <div className="flex items-center justify-between mb-6">
-                    <h1 className="text-4xl font-bold text-white">{project.title}</h1>
-                    <Image
-                        src={project.image} // Placeholder for the logo
-                        alt={`${project.title} logo`}
-                        width={80}
-                        height={80}
-                        className="w-20 h-20 object-cover rounded-lg"
-                    />
-                </div>
-
-                {/* Center Section: Description and Date */}
-                <div className="text-center mb-6">
-                    <p className="text-lg text-green-300 mb-2">{project.description}</p>
-                    <p className="text-sm text-blue-300 opacity-70">{project.date}</p>
-                </div>
-
-                <ProjectDisplay projectName={project.title}/>
-
-                {/* Visit Project Button */}
-                <div className="flex justify-center">
-                    <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="holographic-button inline-block px-6 py-2 text-lg font-semibold text-center"
-                        onMouseEnter={() => setIsHovered(true)}
-                        onMouseLeave={() => setIsHovered(false)}
-                    >
-                        <h2>Visit Project</h2>
-                    </a>
-                </div>
-            </div>
-
-            {/* Shooting Stars Effect */}
-            {isHovered && (
-                <div className="z-0">
-                    <ShootingStars count={5} />
-                </div>
-            )}
-        </div>
+        <main className="relative mx-auto max-w-4xl px-5 py-8 md:px-14">
+            <Link href="/#projects" className="inline-block py-4 text-cyan-200">← All projects</Link>
+            <article className="glass relative overflow-hidden p-6 sm:p-10">
+                <header className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+                    <div>
+                        <p className="text-sm text-cyan-200">{project.date}</p>
+                        <h1 className="mt-2 text-4xl sm:text-5xl">{project.title}</h1>
+                    </div>
+                    {project.image ? (
+                        <Image src={project.image} alt="" width={80} height={80}
+                            className="h-20 w-20 rounded-xl object-cover" />
+                    ) : (
+                        <span aria-hidden="true" className="display rounded-xl bg-cyan-200/10 p-5 text-xl text-cyan-200">
+                            {project.title.replace(/[^A-Z]/g, "").slice(0, 3) || project.title[0]}
+                        </span>
+                    )}
+                </header>
+                <ProjectDisplay projectName={project.title} fallback={project.description} />
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="action mt-8">
+                    {destination} ↗
+                </a>
+                <ShootingStars />
+            </article>
+        </main>
     );
-};
-
-export default ProjectPage;
+}

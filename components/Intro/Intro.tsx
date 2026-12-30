@@ -1,97 +1,41 @@
-"use client";
-import React from 'react';
-import Image from 'next/image';
+import Image from "next/image";
 import { AiFillGithub, AiFillLinkedin, AiFillMail } from "react-icons/ai";
 
-const Intro = () => {
-    const handleScroll = () => {
-        const nextSection = document.getElementById('about-me');
-        if (nextSection) {
-            nextSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
+export default function Intro() {
     return (
-        <section className="flex flex-col items-center justify-between md:h-screen text-white w-full bg-space-background bg-cover bg-center py-10">
-            {/* Main Content */}
-            <div className="flex flex-col md:flex-row items-center justify-center w-full h-full px-8">
-                {/* Section A with Glassmorphism Effect */}
-                <div className="md:w-1/2 text-center md:text-left mb-8 md:mb-0 p-8 bg-white/10 backdrop-blur-sm rounded-lg border border-white/10 shadow-lg">
-                    <h1 className="text-5xl font-bold">Ben Hamilton</h1>
-                    <h2 className="text-3xl font-semibold mt-2">Software Developer</h2>
-                    <p className="mt-4 text-lg">
-                        I am a passionate developer of websites and mobile apps, creating beautiful and functional experiences.
+        <section id="intro" className="flex min-h-[100svh] flex-col">
+            <nav aria-label="Portfolio" className="flex flex-wrap items-center justify-center gap-x-6 py-6 text-sm md:justify-end">
+                <a href="#about-me">Services</a>
+                <a href="#my-stack">Stack</a>
+                <a href="#my-work">Work</a>
+                <a href="#resume">Resume</a>
+            </nav>
+            <div className="grid flex-1 items-center gap-8 py-8 md:grid-cols-[3fr_2fr]">
+                <div className="glass p-6 sm:p-10">
+                    <h1 className="text-5xl leading-none sm:text-6xl lg:text-8xl">Ben Hamilton</h1>
+                    <p className="display mt-3 text-lg text-cyan-200 sm:text-2xl">Software Developer</p>
+                    <p className="mt-5 max-w-md text-lg text-slate-200">
+                        I build websites and mobile apps, from a workout tracker for lifters to a home for my NBA podcast.
                     </p>
-                    <div className="flex justify-center md:justify-start mt-6 space-x-4">
-                        {/* Icons */}
-                        <a href="https://www.linkedin.com/in/benkhamilton/" target="_blank" rel="noopener noreferrer" className="text-3xl hover:text-blue-400">
-                            <AiFillLinkedin /> {/* LinkedIn icon from react-icons */}
-                        </a>
-                        <a href="https://github.com/Bkhamilton" target="_blank" rel="noopener noreferrer" className="text-3xl hover:text-gray-400">
-                            <AiFillGithub /> {/* GitHub icon from react-icons */}
-                        </a>
-                        <a href="mailto:bkhamilton310@gmail.com" className="text-3xl hover:text-red-400">
-                            <AiFillMail /> {/* Mail icon from react-icons */}
-                        </a>
+                    <div className="my-6 flex flex-wrap items-center gap-2 text-3xl">
+                        <a href="#projects" className="action mr-3">View projects ↓</a>
+                        <a aria-label="LinkedIn" href="https://www.linkedin.com/in/benkhamilton/" className="p-2"><AiFillLinkedin /></a>
+                        <a aria-label="GitHub" href="https://github.com/Bkhamilton" className="p-2"><AiFillGithub /></a>
+                        <a aria-label="Email Ben" href="mailto:bkhamilton310@gmail.com" className="p-2"><AiFillMail /></a>
                     </div>
-                    <div className="mt-6">
-                        <iframe
-                            src="https://ghchart.rshah.org/1062/Bkhamilton" // Replace with your GitHub username
-                            width="100%"
-                            height="150"
-                            title="GitHub Contribution Chart"
-                            loading="lazy"
-                            className='bg-gray/10 backdrop-blur-lg rounded-lg border border-white/10 shadow-lg p-4'
-                            style={{
-                                borderRadius: "10px",
-                                boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-                                overflow: "hidden",
-                            }}
-                        ></iframe>
-                    </div>
+                    <a className="block border-t border-white/15 pt-4 text-sm" href="https://github.com/Bkhamilton">
+                        GitHub contributions ↗
+                        <Image unoptimized src="https://ghchart.rshah.org/76dbe8/Bkhamilton"
+                            alt="" width={722} height={112} className="mt-3 h-auto w-full rounded bg-slate-100 p-2" />
+                    </a>
                 </div>
-
-                {/* Section B */}
-                <div className="md:w-1/2 flex justify-center">
-                    <div
-                        className="w-48 h-48 rounded-full bg-gray-700 flex items-center justify-center text-lg font-semibold hover:shadow-lg hover:scale-105 transition-transform duration-300 relative"
-                        onMouseEnter={(e) => {
-                            const message = document.createElement('div');
-                            message.textContent = 'Hi there!';
-                            message.className =
-                                'absolute bottom-0 translate-y-full bg-gray-800 text-white text-sm px-4 py-2 rounded shadow-lg';
-                            e.currentTarget.appendChild(message);
-                        }}
-                        onMouseLeave={(e) => {
-                            const message = e.currentTarget.querySelector('div');
-                            if (message) {
-                                e.currentTarget.removeChild(message);
-                            }
-                        }}
-                    >
-                        {/* Placeholder for image */}
-                        <Image
-                            src="/logo.png" // Replace with your profile image path
-                            alt="Profile"
-                            width={192} // Adjust width as needed
-                            height={192} // Adjust height as needed
-                            className="rounded-full object-cover w-full h-full"
-                        />
-                    </div>
+                <div className="portrait group relative mx-auto w-28 md:w-40 lg:w-56">
+                    <Image src="/logo.png" alt="Ben Hamilton" width={224} height={224}
+                        className="aspect-square rounded-full object-cover" />
+                    <span aria-hidden="true" className="absolute top-full mt-5 w-full text-center opacity-0 transition-opacity group-hover:opacity-100">Hi there!</span>
                 </div>
             </div>
-
-            {/* Arrow */}
-            <div className="mt-8">
-                <button
-                    onClick={handleScroll}
-                    className="text-white text-4xl opacity-50 hover:opacity-100 transition-opacity duration-300"
-                >
-                    ↓
-                </button>
-            </div>
+            <a className="mx-auto py-6 text-sm tracking-widest" href="#about-me">Explore ↓</a>
         </section>
     );
-};
-
-export default Intro;
+}

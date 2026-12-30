@@ -1,18 +1,11 @@
-import React from 'react';
-import Experience from '@/components/MyWork/Experience/Experience';
-import Projects from '@/components/MyWork/Projects/Projects';
+import Experience from "./Experience/Experience";
+import Projects from "./Projects/Projects";
 
-const MyWork = () => {
+export default function MyWork() {
     return (
-        <section className="h-screen w-full flex flex-col md:flex-row items-center justify-center">
-            <div className="w-full md:w-1/2 h-full">
-                <Experience />
-            </div>
-            <div className="w-full md:w-1/2 h-full">
-                <Projects />
-            </div>
-        </section>
+        <div id="my-work" className="grid items-start gap-12 py-16 lg:grid-cols-[2fr_3fr] md:py-24">
+            <Experience />
+            <Projects />
+        </div>
     );
-};
-
-export default MyWork;
+}

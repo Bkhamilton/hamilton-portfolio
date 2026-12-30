@@ -1,230 +1,76 @@
-"use client"; // Mark this as a Client Component
+"use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-type Planet = {
-    name: string;
-    top: number;
-    left: number;
-    opacity: number;
-    size: string;
-    animation: string;
-    fileName: string;
-}
-
-const planets = [
-    {
-        name: "uranus",
-        top: 66,
-        left: 10,
-        opacity: 0.5,
-        size: "35px",
-        animation: "movePlanets 32s linear infinite",
-        fileName: "/uranus.jpg",
-    },
-    {
-        name: 'asteroid',
-        top: 190,
-        left: 30,
-        opacity: 0.8,
-        size: "50px",
-        animation: "movePlanets 32s linear infinite",
-        fileName: "/asteroid.png",
-    },
-    {
-        name: "neptune",
-        top: 52,
-        left: 37,
-        opacity: 0.8,
-        size: "65px",
-        animation: "",
-        fileName: "/neptune.jpg",
-    },
-    {
-        name: "mars",
-        top: 30,
-        left: 96,
-        opacity: 0.7,
-        size: "35px",
-        animation: "movePlanets 50s linear infinite",
-        fileName: "/mars.jpg",
-    },
-    {
-        name: "astronaut",
-        top: 100,
-        left: 70,
-        opacity: 0.9,
-        size: "75px",
-        animation: "movePlanets 70s linear infinite",
-        fileName: "/astronaut.jpg",
-    },
-    {
-        name: "moon",
-        top: 110,
-        left: 30,
-        opacity: 0.4,
-        size: "65px",
-        animation: "",
-        fileName: "/moon.jpg",
-    },
-    {
-        name: 'space_station',
-        top: 50,
-        left: 15,
-        opacity: 0.8,
-        size: '55px',
-        animation: '',
-        fileName: '/space_station.png',
-    }
+// Start position and total travel are percentages of the viewport.
+const objects = [
+    { src: "/space/uranus.webp", x: 10, y: 66, dx: -5, dy: -19, size: 35, opacity: 0.55, spin: 32 },
+    { src: "/space/asteroid.webp", x: 28, y: 112, dx: 24, dy: -92, size: 50, opacity: 0.8, spin: 32 },
+    { src: "/space/neptune.webp", x: 43, y: 14, dx: -8, dy: -11, size: 65, opacity: 0.8 },
+    { src: "/space/mars.webp", x: 95, y: 30, dx: -6, dy: -18, size: 35, opacity: 0.7, spin: 50 },
+    { src: "/space/astronaut.webp", x: 73, y: 96, dx: 14, dy: -64, size: 75, opacity: 0.9, spin: 70 },
+    { src: "/space/moon.webp", x: 30, y: 108, dx: -21, dy: -78, size: 65, opacity: 0.5 },
+    { src: "/space/space_station.webp", x: 4, y: 50, dx: 88, dy: -29, size: 55, opacity: 0.85, shrink: 0.36 },
 ];
 
 export default function ParallaxEffects() {
-    const [selectedPlanets,] = useState<Planet[]>(planets);
-    const scrollY = useRef<number>(0);
-    const rafId = useRef<number | null>(null);
+    const layer = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const updateParallax = () => {
-            scrollY.current = window.scrollY;
-            
-            // Update positions for each planet
-            selectedPlanets.forEach((planet, index) => {
-                const element = document.getElementById(`planet-${index}`);
-                if (element) {
-                    const topOffset = getTopOffset(planet.name, scrollY.current);
-                    const leftOffset = getLeftOffset(planet.name, scrollY.current);
-                    const size = getSize(planet);
-                    
-                    element.style.transform = `translate(${leftOffset}px, ${topOffset}px)`;
-                    if (planet.name === "space_station") {
-                        const img = element.querySelector('img');
-                        if (img) {
-                            img.style.width = size;
-                            img.style.height = size;
-                        }
-                    }
-                }
+        const nodes = Array.from(layer.current!.children) as HTMLElement[];
+        const motion = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+        let frame = 0;
+        let range = 1;
+        const update = () => {
+            frame = 0;
+            const progress = Math.min(1, Math.max(0, window.scrollY / range));
+            nodes.forEach((node, index) => {
+                const { dx, dy, shrink = 0 } = objects[index];
+                node.style.transform = `translate3d(${dx * progress}vw, ${dy * progress}vh, 0) scale(${1 - shrink * progress})`;
             });
-            
-            rafId.current = requestAnimationFrame(updateParallax);
+        };
+        const schedule = () => {
+            if (motion.matches && !frame) frame = requestAnimationFrame(update);
+        };
+        const measure = () => {
+            range = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            schedule();
+        };
+        const configure = () => {
+            window.removeEventListener("scroll", schedule);
+            cancelAnimationFrame(frame);
+            frame = 0;
+            if (motion.matches) {
+                window.addEventListener("scroll", schedule, { passive: true });
+                measure();
+            } else {
+                nodes.forEach(node => node.style.removeProperty("transform"));
+            }
         };
 
-        rafId.current = requestAnimationFrame(updateParallax);
-        
+        const observer = new ResizeObserver(measure);
+        observer.observe(document.body);
+        motion.addEventListener("change", configure);
+        window.addEventListener("resize", measure);
+        configure();
         return () => {
-            if (rafId.current !== null) {
-                cancelAnimationFrame(rafId.current);
-            }
+            observer.disconnect();
+            motion.removeEventListener("change", configure);
+            window.removeEventListener("resize", measure);
+            window.removeEventListener("scroll", schedule);
+            cancelAnimationFrame(frame);
         };
-    }, [selectedPlanets]);
-
-    function getTopOffset(planet: string, currentScrollY: number): number {
-        const currentPlanet = planets.find(p => p.name === planet);
-        if (!currentPlanet) return 0;
-        
-        let parallaxFactor = 0;
-        switch (planet) {
-            case "astronaut":
-                parallaxFactor = 0.02;
-                break;
-            case "uranus":
-                parallaxFactor = 0.012;
-                break;
-            case "neptune":
-                parallaxFactor = 0.005;
-                break;
-            case "mars":
-                parallaxFactor = 0.01;
-                break;
-            case "moon":
-                parallaxFactor = 0.06;
-                break;
-            case "asteroid":
-                parallaxFactor = 0.06;
-                break;
-            case "space_station":
-                parallaxFactor = 0.03;
-                break;
-            default:
-                parallaxFactor = 0;
-        }
-        
-        return -currentScrollY * parallaxFactor;
-    }
-
-    function getLeftOffset(planet: string, currentScrollY: number): number {
-        if (planet === 'space_station') {
-            return currentScrollY * 0.4;
-        }
-        return 0;
-    }
-
-    function getTopValue(planet: string) {
-        const currentPlanet = planets.find(p => p.name === planet);
-        if (!currentPlanet) return "0%";
-        return `${currentPlanet.top}%`;
-    }
-
-    function getLeftValue(planet: Planet) {
-        return planet.left + '%';
-    }
-
-    function getSize(planet: Planet): string {
-        if (planet.name === "space_station") {
-            const maxSize = 55;
-            const minSize = 35;
-            const shrinkStartScroll = 2700;
-    
-            if (scrollY.current < shrinkStartScroll) {
-                return `${maxSize}px`;
-            }
-    
-            const size = maxSize - ((scrollY.current - shrinkStartScroll) * 0.03);
-            return `${Math.max(minSize, Math.min(size, maxSize))}px`;
-        }
-    
-        return planet.size;
-    }
+    }, []);
 
     return (
-        <>
-            {/* Planets Layer */}
-            <div className="parallax-layer planets">
-                {selectedPlanets.map((planet, index) => (
-                    <div
-                        key={index}
-                        id={`planet-${index}`}
-                        className="planet-wrapper"
-                        style={{
-                            position: "absolute",
-                            top: getTopValue(planet.name),
-                            left: getLeftValue(planet),
-                            width: getSize(planet),
-                            height: "auto",
-                            opacity: planet.opacity,
-                            willChange: "transform",
-                            transition: "none",
-                        }}
-                    >
-                        <Image
-                            src={planet.fileName}
-                            alt={planet.name}
-                            width={parseInt(planet.size)}
-                            height={parseInt(planet.size)}
-                            className="planet"
-                            style={{
-                                objectFit: "contain",
-                                animation: planet.animation,
-                            }}
-                            loading="lazy"
-                        />
-                    </div>
-                ))}
-            </div>
-
-            {/* Shooting Stars Layer */}
-            <div className="parallax-layer shooting-stars"></div>
-        </>
+        <div ref={layer} aria-hidden="true" className="planets hidden md:block">
+            {objects.map(({ src, size, x, y, opacity, spin }) => (
+                <div key={src} className="absolute" style={{ left: x + "%", top: y + "%", opacity }}>
+                    <Image src={src} alt="" width={size} height={size}
+                        style={{ animation: spin ? `orbit ${spin}s linear infinite` : undefined }} />
+                </div>
+            ))}
+        </div>
     );
 }
